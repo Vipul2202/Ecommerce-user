@@ -60,6 +60,8 @@ const AdminPanel = () => {
   const [togglingTestMode, setTogglingTestMode] = useState(false);
   const [customerTestModeStatus, setCustomerTestModeStatus] = useState(null); // { testMode, testEmail }
   const [togglingCustomerTestMode, setTogglingCustomerTestMode] = useState(false);
+  const [adminNotifyTestModeStatus, setAdminNotifyTestModeStatus] = useState(null); // { testMode, testEmail }
+  const [togglingAdminNotifyTestMode, setTogglingAdminNotifyTestMode] = useState(false);
   const [unresolvedFailureCount, setUnresolvedFailureCount] = useState(0);
 
   const authHeaders = (pwd) => ({
@@ -84,6 +86,15 @@ const AdminPanel = () => {
     try {
       const res = await axios.get(`${API}/admin/reminders/customer-test-mode-status`, authHeaders(pwd));
       setCustomerTestModeStatus(res.data);
+    } catch (error) {
+      // Non-critical — the banner just stays hidden if this fails.
+    }
+  };
+
+  const fetchAdminNotifyTestModeStatus = async (pwd) => {
+    try {
+      const res = await axios.get(`${API}/admin/reminders/admin-notify-test-mode-status`, authHeaders(pwd));
+      setAdminNotifyTestModeStatus(res.data);
     } catch (error) {
       // Non-critical — the banner just stays hidden if this fails.
     }
@@ -174,6 +185,44 @@ const AdminPanel = () => {
     }
   };
 
+  const handleToggleAdminNotifyTestMode = async () => {
+    if (!adminNotifyTestModeStatus) return;
+    const turningOn = !adminNotifyTestModeStatus.testMode;
+    let testEmail;
+    if (turningOn && !adminNotifyTestModeStatus.testEmail) {
+      testEmail = window.prompt(
+        "No ADMIN_NOTIFY_TEST_EMAIL is set yet. Enter the inbox the 'New Booking Received' email should redirect to:",
+        ""
+      );
+      if (!testEmail || !testEmail.trim()) return;
+    }
+    const confirmed = window.confirm(
+      turningOn
+        ? "Turn new-booking admin test mode ON? The 'New Booking Received' email will redirect to the test inbox instead of the real owner."
+        : "Turn new-booking admin test mode OFF? The 'New Booking Received' email will start reaching the real owner again."
+    );
+    if (!confirmed) return;
+
+    setTogglingAdminNotifyTestMode(true);
+    try {
+      const res = await axios.post(
+        `${API}/admin/reminders/admin-notify-test-mode-status`,
+        { testMode: turningOn, ...(testEmail ? { testEmail: testEmail.trim() } : {}) },
+        authHeaders(password)
+      );
+      setAdminNotifyTestModeStatus(res.data);
+      toast.success(turningOn ? "New-booking admin test mode turned ON" : "New-booking admin test mode turned OFF");
+    } catch (error) {
+      if (error.response?.status === 401) {
+        handleLogout();
+      } else {
+        toast.error(error.response?.data?.message || "Failed to change new-booking admin test mode");
+      }
+    } finally {
+      setTogglingAdminNotifyTestMode(false);
+    }
+  };
+
   const fetchBookings = async (pwd, currentStatus, currentPage) => {
     setLoading(true);
     try {
@@ -235,6 +284,7 @@ const AdminPanel = () => {
     if (password) {
       fetchTestModeStatus(password);
       fetchCustomerTestModeStatus(password);
+      fetchAdminNotifyTestModeStatus(password);
       fetchEmailFailureCount(password);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -409,7 +459,7 @@ const AdminPanel = () => {
     handleLogout();
   };
 
-  const needsAttention = Boolean(testModeStatus?.testMode || customerTestModeStatus?.testMode);
+  const needsAttention = Boolean(testModeStatus?.testMode || customerTestModeStatus?.testMode || adminNotifyTestModeStatus?.testMode);
 
   return (
     <div className="min-h-screen bg-black text-white flex">
@@ -469,6 +519,9 @@ const AdminPanel = () => {
             customerTestModeStatus={customerTestModeStatus}
             togglingCustomerTestMode={togglingCustomerTestMode}
             onToggleCustomerTestMode={handleToggleCustomerTestMode}
+            adminNotifyTestModeStatus={adminNotifyTestModeStatus}
+            togglingAdminNotifyTestMode={togglingAdminNotifyTestMode}
+            onToggleAdminNotifyTestMode={handleToggleAdminNotifyTestMode}
           />
         ) : (
         <>
