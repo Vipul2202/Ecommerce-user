@@ -10,14 +10,17 @@ export const FATHERS_DAY_PROMO_END = new Date('2026-09-30T17:00:00+08:00');
 export const isFathersDayPromoActive = () => false;
 
 export const NOVEMBER_SPECIAL_START = new Date('2026-10-31T00:00:00+08:00');
-export const NOVEMBER_SPECIAL_END = new Date('2026-11-30T23:59:59+08:00');
+// Cut short a day early (was 2026-11-30T23:59:59+08:00) so it hands off
+// cleanly to the December Special below instead of both running at once.
+export const NOVEMBER_SPECIAL_END = new Date('2026-11-29T23:59:59+08:00');
 
 export const isNovemberSpecialActive = () => {
   const now = Date.now();
   return now >= NOVEMBER_SPECIAL_START.getTime() && now <= NOVEMBER_SPECIAL_END.getTime();
 };
 
-export const DECEMBER_SPECIAL_START = new Date('2026-12-01T00:00:00+08:00');
+// Moved up from 2026-12-01 to go live immediately, per request.
+export const DECEMBER_SPECIAL_START = new Date('2026-11-30T00:00:00+08:00');
 export const DECEMBER_SPECIAL_END = new Date('2026-12-24T23:59:59+08:00');
 
 export const isDecemberSpecialActive = () => {
@@ -28,7 +31,7 @@ export const isDecemberSpecialActive = () => {
 // Purely decorative (Santa hat on the logo, hero snowfall) - runs a day
 // past the December Special itself so the site still feels festive on
 // Christmas Day, after the booking deadline has passed.
-export const CHRISTMAS_DECOR_START = new Date('2026-12-01T00:00:00+08:00');
+export const CHRISTMAS_DECOR_START = new Date('2026-11-30T00:00:00+08:00');
 export const CHRISTMAS_DECOR_END = new Date('2026-12-25T23:59:59+08:00');
 
 export const isChristmasDecorActive = () => {
