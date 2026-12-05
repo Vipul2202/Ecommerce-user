@@ -580,6 +580,7 @@ const AdminPanel = () => {
                 </th>
                 <th className="p-3">Sno</th>
                 <th className="p-3">Customer Name</th>
+                <th className="p-3">Location</th>
                 <th className="p-3">Mobile</th>
                 <th className="p-3">Email</th>
                 <th className="p-3">Vehicle</th>
@@ -592,13 +593,13 @@ const AdminPanel = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={10} className="p-6 text-center text-gray-400">
+                  <td colSpan={11} className="p-6 text-center text-gray-400">
                     Loading bookings...
                   </td>
                 </tr>
               ) : bookings.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="p-6 text-center text-gray-400">
+                  <td colSpan={11} className="p-6 text-center text-gray-400">
                     No bookings found
                   </td>
                 </tr>
@@ -617,6 +618,7 @@ const AdminPanel = () => {
                     <td className="p-3 whitespace-nowrap">
                       {b.first_name} {b.last_name}
                     </td>
+                    <td className="p-3 whitespace-nowrap capitalize">{b.location}</td>
                     <td className="p-3 whitespace-nowrap">{b.phone}</td>
                     <td className="p-3">{b.email}</td>
                     <td className="p-3 whitespace-nowrap">
