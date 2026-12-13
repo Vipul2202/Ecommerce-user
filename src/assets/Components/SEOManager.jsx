@@ -87,6 +87,14 @@ const SEOManager = () => {
         page_location: window.location.href,
       });
     }
+
+    // Same reasoning as above - index.html's inline script only calls
+    // fbq('init', ...), not 'track' 'PageView' (removed from there so the
+    // very first page load doesn't get counted twice). Every page view,
+    // including the first, is reported from here instead.
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "PageView");
+    }
   }, [pathname, search]);
 
   return null;
