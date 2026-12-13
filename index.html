@@ -105,7 +105,10 @@
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1258623396926470');
-      fbq('track', 'PageView');
+      // PageView is reported manually on every route change instead (see
+      // SEOManager.jsx) since this is a single-page app - client-side
+      // navigation doesn't trigger a new page load for the Pixel to
+      // detect, and firing it here too would double-count the first view.
     </script>
     <!-- End Meta Pixel Code -->
   </head>
