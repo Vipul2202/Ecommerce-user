@@ -38,3 +38,14 @@ export const isChristmasDecorActive = () => {
   const now = Date.now();
   return now >= CHRISTMAS_DECOR_START.getTime() && now <= CHRISTMAS_DECOR_END.getTime();
 };
+
+// Starts today, per request. Both the December Special (ended 2026-12-24)
+// and the Christmas decor (ended 2026-12-25) have already expired on their
+// own by this point, so there's no overlap to manage.
+export const NEW_YEAR_SPECIAL_START = new Date('2026-12-26T00:00:00+08:00');
+export const NEW_YEAR_SPECIAL_END = new Date('2027-01-31T23:59:59+08:00');
+
+export const isNewYearSpecialActive = () => {
+  const now = Date.now();
+  return now >= NEW_YEAR_SPECIAL_START.getTime() && now <= NEW_YEAR_SPECIAL_END.getTime();
+};
