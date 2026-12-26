@@ -111,6 +111,101 @@
       // detect, and firing it here too would double-count the first view.
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- Meta Pixel Conversion Events: Car Saloon -->
+    <!-- Paste this in index.html directly AFTER the "End Meta Pixel Code" line, still inside <head>. -->
+    <script>
+    (function () {
+      function track(eventName, params, eventId) {
+        if (typeof window.fbq !== 'function') return;
+        if (eventId) {
+          window.fbq('track', eventName, params || {}, { eventID: eventId });
+        } else {
+          window.fbq('track', eventName, params || {});
+        }
+      }
+
+      // 1) CONTACT: someone taps a phone number or email link anywhere on the site
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+
+        if (href.indexOf('tel:') === 0) {
+          var digits = href.replace(/\D/g, '');
+          var branch = digits.slice(-9) === '478551640' ? 'Midland'
+                     : digits.slice(-9) === '451288164' ? 'Myaree' : 'Unknown';
+          track('Contact', { content_name: 'Phone call', content_category: branch });
+        } else if (href.indexOf('mailto:') === 0) {
+          track('Contact', { content_name: 'Email' });
+        } else if (href.indexOf('google.com/maps') !== -1) {
+          var place = href.indexOf('Midland') !== -1 ? 'Midland'
+                    : href.indexOf('Myaree') !== -1 ? 'Myaree' : 'Unknown';
+          track('FindLocation', { content_category: place });
+        }
+      }, true);
+
+      // 2) BOOKING FUNNEL: the site is a single-page app, so watch route changes
+      var lastPath = null;
+
+      function handleRoute() {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (path === lastPath) return;
+        lastPath = path;
+
+        // Someone opened the booking form
+        if (path === '/booking' || path === '/new-booking') {
+          track('InitiateCheckout', { content_name: 'Booking form', currency: 'AUD' });
+        }
+
+        // Booking submitted successfully -> site sends them to /booking-confirmation
+        if (path === '/booking-confirmation' || path === '/new-booking-confirmation') {
+          var state = window.history.state || {};
+          var booking = (state.usr && state.usr.booking) || state.booking || null;
+
+          // Only count a booking once (stops a page refresh counting it again)
+          var key = booking
+            ? [booking.booking_date, booking.booking_time, booking.vehicle_registration].join('|')
+            : 'no-booking-data';
+          var storeKey = 'cs_fb_booking_' + key;
+          try {
+            if (sessionStorage.getItem(storeKey)) return;
+            sessionStorage.setItem(storeKey, '1');
+          } catch (err) { /* storage blocked, still track */ }
+
+          // A real booking always carries data; skip direct visits to the URL
+          if (!booking) return;
+
+          var params = {
+            content_name: (booking.services || []).join(', ') || 'Booking',
+            content_category: booking.location || 'Unknown',
+            currency: 'AUD'
+          };
+          var eventId = 'booking_' + key.replace(/[^a-zA-Z0-9]/g, '');
+
+          track('Lead', params, eventId + '_lead');
+          track('Schedule', params, eventId + '_schedule');
+        }
+      }
+
+      // Hook into React Router navigation
+      ['pushState', 'replaceState'].forEach(function (method) {
+        var original = window.history[method];
+        window.history[method] = function () {
+          var result = original.apply(this, arguments);
+          setTimeout(handleRoute, 0);
+          return result;
+        };
+      });
+      window.addEventListener('popstate', handleRoute);
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', handleRoute);
+      } else {
+        handleRoute();
+      }
+    })();
+    </script>
+    <!-- End Meta Pixel Conversion Events -->
   </head>
   <body>
     <!-- Meta Pixel noscript fallback - must be in body, not head: strict
