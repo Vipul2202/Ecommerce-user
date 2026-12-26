@@ -165,7 +165,20 @@ async function main() {
         // (e.g. live pricing fetched after initial render).
         await new Promise((r) => setTimeout(r, 500));
 
-        const html = await page.content();
+        // The Meta Pixel's own loader script inserts a
+        // <script src="...fbevents.js"> tag into the DOM at runtime - since
+        // this headless render actually executes that script, page.content()
+        // captures that *dynamically inserted* tag as if it were static
+        // markup. Baking it into the saved HTML would make a real visitor's
+        // browser load fbevents.js twice: once from this baked-in tag, once
+        // again when the original inline loader re-runs and inserts its own
+        // (it has no way to know the "static" one isn't really static).
+        // Strip it back out - the inline loader stays in the HTML and will
+        // insert it exactly once for a real visitor.
+        const html = (await page.content()).replace(
+          /<script[^>]*\bsrc=["']https:\/\/connect\.facebook\.net\/[^"']*["'][^>]*>\s*<\/script>/gi,
+          ""
+        );
         const outPath = outputPathFor(route);
         mkdirSync(dirname(outPath), { recursive: true });
         writeFileSync(outPath, html);
