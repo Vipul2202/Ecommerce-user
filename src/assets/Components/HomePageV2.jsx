@@ -176,7 +176,7 @@ const HomePageV2 = () => {
         <section className="relative px-6 pt-8 pb-2">
           <div className="relative max-w-5xl mx-auto">
             <div
-              className="rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row items-center gap-6"
+              className="relative overflow-hidden rounded-2xl p-8 sm:p-10 pb-11 sm:pb-12 flex flex-col sm:flex-row items-center gap-6"
               style={{ backgroundColor: navy }}
             >
               <div className="w-16 h-16 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#fff2" }}>
@@ -201,6 +201,22 @@ const HomePageV2 = () => {
               >
                 Learn More
               </button>
+
+              {/* Moving car - "we come to you" */}
+              <style>{`
+                @keyframes drive-across {
+                  from { left: -8%; }
+                  to { left: 104%; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .mobile-service-car { animation: none !important; left: 46% !important; }
+                }
+              `}</style>
+              <div className="absolute left-0 right-0 bottom-3 sm:bottom-4 h-px" style={{ backgroundColor: "#ffffff26" }} />
+              <Car
+                className="mobile-service-car absolute bottom-2 sm:bottom-3 w-6 h-6 text-white scale-x-[-1]"
+                style={{ animation: "drive-across 7s linear infinite" }}
+              />
             </div>
           </div>
         </section>
