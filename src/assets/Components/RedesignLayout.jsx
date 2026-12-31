@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X, Sparkles, Clock, Phone, Mail, MapPin, ArrowRight 
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { accent, navy, border, fraunces, useGoogleFont } from "./redesignTheme";
 import Bubble from "./Bubble";
-import { isChristmasDecorActive } from "./promoSchedule";
+import { isChristmasDecorActive, isMobileServiceLive } from "./promoSchedule";
 
 const SantaHat = ({ className = "" }) => (
   <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
@@ -71,6 +71,10 @@ export const RedesignNav = () => {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  const serviceLinks = isMobileServiceLive()
+    ? [...SERVICE_LINKS, { label: "Mobile Service", href: "/mobile-service" }]
+    : SERVICE_LINKS;
 
   const closeMobile = () => {
     setMobileOpen(false);
@@ -151,7 +155,7 @@ export const RedesignNav = () => {
             {servicesOpen && (
               <div className="absolute top-full left-0 pt-2">
                 <div className="bg-white rounded-xl border shadow-lg py-2 min-w-[200px]" style={{ borderColor: border }}>
-                  {SERVICE_LINKS.map((s) => (
+                  {serviceLinks.map((s) => (
                     <a key={s.href} href={s.href} className="block px-4 py-2 text-sm text-[#4a5056] hover:bg-[#f1ece2] hover:text-[#0a3b4d]">
                       {s.label}
                     </a>
@@ -196,7 +200,7 @@ export const RedesignNav = () => {
           </button>
           {mobileServicesOpen && (
             <div className="flex flex-col pl-4 border-l" style={{ borderColor: border }}>
-              {SERVICE_LINKS.map((s) => (
+              {serviceLinks.map((s) => (
                 <a key={s.href} href={s.href} onClick={closeMobile} className="py-2 text-sm">
                   {s.label}
                 </a>
@@ -216,6 +220,10 @@ export const RedesignNav = () => {
 
 export const RedesignFooter = () => {
   const navigate = useNavigate();
+
+  const footerServiceLinks = isMobileServiceLive()
+    ? [...FOOTER_SERVICE_LINKS, { label: "Mobile Service", href: "/mobile-service" }]
+    : FOOTER_SERVICE_LINKS;
 
   return (
     <footer className="relative overflow-hidden" style={{ backgroundColor: navy }}>
@@ -275,7 +283,7 @@ export const RedesignFooter = () => {
         <div>
           <h4 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: accent }}>Services</h4>
           <div className="flex flex-col gap-2.5">
-            {FOOTER_SERVICE_LINKS.map((l) => (
+            {footerServiceLinks.map((l) => (
               <a key={l.href} href={l.href} className="text-sm text-white/75 hover:text-white transition-colors">{l.label}</a>
             ))}
           </div>
