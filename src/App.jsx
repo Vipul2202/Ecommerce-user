@@ -21,6 +21,7 @@ import NovemberSpecialOffer from './assets/Components/NovemberSpecialOffer';
 import NovemberSpecialOfferV2 from './assets/Components/NovemberSpecialOfferV2';
 import DecemberSpecialOfferV2 from './assets/Components/DecemberSpecialOfferV2';
 import NewYearSpecialOfferV2 from './assets/Components/NewYearSpecialOfferV2';
+import LaunchCelebration from './assets/Components/LaunchCelebration';
 import { isFathersDayPromoActive, isNovemberSpecialActive, isDecemberSpecialActive, isNewYearSpecialActive } from './assets/Components/promoSchedule';
 const HomePageV2 = lazy(() => import('./assets/Components/HomePageV2'));
 const HeroMockups = lazy(() => import('./assets/Components/HeroMockups'));
@@ -261,6 +262,7 @@ function App() {
           {isNovemberSpecialActive() && <NovemberSpecialOfferV2 />}
           {isDecemberSpecialActive() && <DecemberSpecialOfferV2 />}
           {isNewYearSpecialActive() && <NewYearSpecialOfferV2 />}
+          <LaunchCelebration />
         </PreviewChrome>
       </Router>
       </PricingProvider>

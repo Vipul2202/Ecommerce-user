@@ -57,3 +57,13 @@ export const isNewYearSpecialActive = () => {
 export const MOBILE_SERVICE_LAUNCH = new Date('2027-01-01T00:00:00+08:00');
 
 export const isMobileServiceLive = () => Date.now() >= MOBILE_SERVICE_LAUNCH.getTime();
+
+// Time-boxed, unlike the permanent gate above - a confetti burst on first
+// page load only makes sense as a one-off launch moment, not forever.
+export const LAUNCH_CELEBRATION_START = MOBILE_SERVICE_LAUNCH;
+export const LAUNCH_CELEBRATION_END = new Date('2027-01-03T23:59:59+08:00');
+
+export const isLaunchCelebrationActive = () => {
+  const now = Date.now();
+  return now >= LAUNCH_CELEBRATION_START.getTime() && now <= LAUNCH_CELEBRATION_END.getTime();
+};
