@@ -76,6 +76,10 @@ export const RedesignNav = () => {
     ? [...SERVICE_LINKS, { label: "Mobile Service", href: "/mobile-service" }]
     : SERVICE_LINKS;
 
+  const marqueeItems = isMobileServiceLive()
+    ? [...MARQUEE_ITEMS, "Mobile Service - Coming Soon"]
+    : MARQUEE_ITEMS;
+
   const closeMobile = () => {
     setMobileOpen(false);
     setMobileServicesOpen(false);
@@ -86,7 +90,7 @@ export const RedesignNav = () => {
       {/* Marquee */}
       <div className="sticky top-0 z-50 py-2.5 text-xs font-bold tracking-wide overflow-hidden" style={{ backgroundColor: navy, color: "#fff" }}>
         <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span key={i} className="flex items-center gap-2 mx-3">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.1)" }}>
                 <Sparkles className="w-3 h-3" style={{ color: accent }} />

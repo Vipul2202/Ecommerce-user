@@ -60,8 +60,10 @@ export const isMobileServiceLive = () => Date.now() >= MOBILE_SERVICE_LAUNCH.get
 
 // Time-boxed, unlike the permanent gate above - a confetti burst on first
 // page load only makes sense as a one-off launch moment, not forever.
+// Runs the full month of January per request; extend this if a longer
+// (or shorter) run is decided later.
 export const LAUNCH_CELEBRATION_START = MOBILE_SERVICE_LAUNCH;
-export const LAUNCH_CELEBRATION_END = new Date('2027-01-03T23:59:59+08:00');
+export const LAUNCH_CELEBRATION_END = new Date('2027-01-31T23:59:59+08:00');
 
 export const isLaunchCelebrationActive = () => {
   const now = Date.now();
