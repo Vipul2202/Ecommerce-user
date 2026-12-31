@@ -47,6 +47,7 @@ const ROUTES = [
   "/detailing",
   "/extras",
   "/products",
+  "/mobile-service",
   "/ultrapremium",
   "/outside",
   "/inside_outside",

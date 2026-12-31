@@ -26,6 +26,10 @@ const seoData = {
     title: "Add On Enhancements | Car Saloon Perth",
     description: "Stage 3 paint correction, buff & polish, headlight restoration, leather steam clean, dog hair removal and more detailing add-ons in Perth.",
   },
+  "/mobile-service": {
+    title: "Mobile Car Detailing Perth (Coming Soon) | Car Saloon",
+    description: "Car Saloon's mobile detailing service is coming soon — the full studio clean, in your driveway, across Perth.",
+  },
   "/ultrapremium": {
     title: "Ultra Premium Finishes | Ceramic Coating & Tinting | Car Saloon",
     description: "GTechniq-certified ceramic coating, window tinting, interior protection and paintless dent removal at Car Saloon's Perth studios.",

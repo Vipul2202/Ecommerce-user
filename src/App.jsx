@@ -21,6 +21,7 @@ import NovemberSpecialOffer from './assets/Components/NovemberSpecialOffer';
 import NovemberSpecialOfferV2 from './assets/Components/NovemberSpecialOfferV2';
 import DecemberSpecialOfferV2 from './assets/Components/DecemberSpecialOfferV2';
 import NewYearSpecialOfferV2 from './assets/Components/NewYearSpecialOfferV2';
+import LaunchCelebration from './assets/Components/LaunchCelebration';
 import { isFathersDayPromoActive, isNovemberSpecialActive, isDecemberSpecialActive, isNewYearSpecialActive } from './assets/Components/promoSchedule';
 const HomePageV2 = lazy(() => import('./assets/Components/HomePageV2'));
 const HeroMockups = lazy(() => import('./assets/Components/HeroMockups'));
@@ -32,6 +33,7 @@ const AboutV2 = lazy(() => import('./assets/Components/AboutV2'));
 const ContactV2 = lazy(() => import('./assets/Components/ContactV2'));
 const ExtrasV2 = lazy(() => import('./assets/Components/ExtrasV2'));
 const ProductsV2 = lazy(() => import('./assets/Components/ProductsV2'));
+const MobileServiceV2 = lazy(() => import('./assets/Components/MobileServiceV2'));
 const UltrapremiumV2 = lazy(() => import('./assets/Components/UltrapremiumV2'));
 const FaqsV2 = lazy(() => import('./assets/Components/FaqsV2'));
 const LegalPageV2 = lazy(() => import('./assets/Components/LegalPageV2'));
@@ -81,6 +83,7 @@ const PREVIEW_PATHS = [
   '/contact',
   '/extras',
   '/products',
+  '/mobile-service',
   '/ultrapremium',
   '/faqs',
   '/terms',
@@ -197,6 +200,7 @@ function App() {
           <Route path="/contact" element={<ContactV2 />} />
           <Route path="/extras" element={<ExtrasV2 />} />
           <Route path="/products" element={<ProductsV2 />} />
+          <Route path="/mobile-service" element={<MobileServiceV2 />} />
           <Route path="/ultrapremium" element={<UltrapremiumV2 />} />
           <Route path="/faqs" element={<FaqsV2 />} />
           <Route path="/terms" element={<LegalPageV2 data={legalPagesData.terms} />} />
@@ -258,6 +262,7 @@ function App() {
           {isNovemberSpecialActive() && <NovemberSpecialOfferV2 />}
           {isDecemberSpecialActive() && <DecemberSpecialOfferV2 />}
           {isNewYearSpecialActive() && <NewYearSpecialOfferV2 />}
+          <LaunchCelebration />
         </PreviewChrome>
       </Router>
       </PricingProvider>

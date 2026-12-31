@@ -49,3 +49,21 @@ export const isNewYearSpecialActive = () => {
   const now = Date.now();
   return now >= NEW_YEAR_SPECIAL_START.getTime() && now <= NEW_YEAR_SPECIAL_END.getTime();
 };
+
+// Not a time-limited promo like the ones above - a permanent new page, just
+// with its public launch (nav/footer link, homepage teaser) held back until
+// this date. The /mobile-service page itself is always reachable directly;
+// this only controls whether the site links to it yet.
+export const MOBILE_SERVICE_LAUNCH = new Date('2027-01-01T00:00:00+08:00');
+
+export const isMobileServiceLive = () => Date.now() >= MOBILE_SERVICE_LAUNCH.getTime();
+
+// Time-boxed, unlike the permanent gate above - a confetti burst on first
+// page load only makes sense as a one-off launch moment, not forever.
+export const LAUNCH_CELEBRATION_START = MOBILE_SERVICE_LAUNCH;
+export const LAUNCH_CELEBRATION_END = new Date('2027-01-03T23:59:59+08:00');
+
+export const isLaunchCelebrationActive = () => {
+  const now = Date.now();
+  return now >= LAUNCH_CELEBRATION_START.getTime() && now <= LAUNCH_CELEBRATION_END.getTime();
+};

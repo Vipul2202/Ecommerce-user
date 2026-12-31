@@ -18,6 +18,7 @@ import {
   Lightbulb,
   PawPrint,
   Wind,
+  Truck,
 } from "lucide-react";
 
 import heroMyaree from "../../img/myaree.jpeg";
@@ -33,7 +34,7 @@ import midlandImg from "../../img/midland.jpeg";
 import { RedesignNav, RedesignFooter } from "./RedesignLayout";
 import { useGoogleFont, accent, navy, fraunces } from "./redesignTheme";
 import Snowfall from "./Snowfall";
-import { isChristmasDecorActive } from "./promoSchedule";
+import { isChristmasDecorActive, isMobileServiceLive } from "./promoSchedule";
 import Bubble from "./Bubble";
 import { useAllPrices } from "./PricingContext";
 
@@ -170,6 +171,56 @@ const HomePageV2 = () => {
   return (
     <div style={{ fontFamily: "'Inter', system-ui, sans-serif" }} className="bg-[#f8f6f1] text-[#1c2024] min-h-screen relative overflow-hidden">
       <RedesignNav />
+
+      {isMobileServiceLive() && (
+        <section className="relative px-6 pt-8 pb-2">
+          <div className="relative max-w-5xl mx-auto">
+            <div
+              className="relative overflow-hidden rounded-2xl p-8 sm:p-10 pb-11 sm:pb-12 flex flex-col sm:flex-row items-center gap-6"
+              style={{ backgroundColor: navy }}
+            >
+              <div className="w-16 h-16 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: "#fff2" }}>
+                <Truck className="w-8 h-8 text-white" />
+              </div>
+              <div className="flex-1 text-center sm:text-left">
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
+                  style={{ backgroundColor: "#fde8b8", color: "#8a6416" }}
+                >
+                  Coming Soon
+                </span>
+                <h3 style={fraunces} className="text-xl sm:text-2xl font-semibold text-white mt-2">
+                  New: Car Saloon Mobile Service
+                </h3>
+                <p className="text-white/80 text-sm mt-1">The full Car Saloon clean, in your driveway. Online bookings open soon.</p>
+              </div>
+              <button
+                onClick={() => navigate("/mobile-service")}
+                className="shrink-0 px-6 py-3 rounded-full font-semibold text-sm"
+                style={{ backgroundColor: accent, color: "#fff" }}
+              >
+                Learn More
+              </button>
+
+              {/* Moving car - "we come to you" */}
+              <style>{`
+                @keyframes drive-across {
+                  from { left: -8%; }
+                  to { left: 104%; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .mobile-service-car { animation: none !important; left: 46% !important; }
+                }
+              `}</style>
+              <div className="absolute left-0 right-0 bottom-3 sm:bottom-4 h-px" style={{ backgroundColor: "#ffffff26" }} />
+              <Car
+                className="mobile-service-car absolute bottom-2 sm:bottom-3 w-6 h-6 text-white scale-x-[-1]"
+                style={{ animation: "drive-across 7s linear infinite" }}
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* HERO */}
       <section
