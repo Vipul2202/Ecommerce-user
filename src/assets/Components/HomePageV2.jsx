@@ -64,6 +64,7 @@ const SPOTLIGHT_SERVICES = [
   { key: "window_tinting", label: "Window Tinting", fallbackPrice: 499, fallbackQuoteOnly: false, route: "/ultrapremium" },
   { key: "full_detail", label: "Full Detail", fallbackPrice: 175, fallbackQuoteOnly: false, route: "/full_detail" },
 ];
+const MOBILE_SERVICE_SPOTLIGHT = { key: "mobile_service", label: "Mobile Service - Coming Soon", fallbackPrice: null, fallbackQuoteOnly: true, route: "/mobile-service" };
 
 const services = [
   { icon: Car, title: "Outside Only", desc: "Exterior wash and rinse", link: "/outside" },
@@ -148,12 +149,16 @@ const HomePageV2 = () => {
 
   const heroRef = useRef(null);
   const { pos: heroPos, onMove: onHeroMove, onLeave: onHeroLeave } = useMouseParallax(heroRef);
+  const spotlightServices = isMobileServiceLive()
+    ? [...SPOTLIGHT_SERVICES, MOBILE_SERVICE_SPOTLIGHT]
+    : SPOTLIGHT_SERVICES;
   const [spotIndex, setSpotIndex] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setSpotIndex((i) => (i + 1) % SPOTLIGHT_SERVICES.length), 3200);
+    const t = setInterval(() => setSpotIndex((i) => (i + 1) % spotlightServices.length), 3200);
     return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const spot = SPOTLIGHT_SERVICES[spotIndex];
+  const spot = spotlightServices[spotIndex % spotlightServices.length];
   const spotLive = pricesByKey[spot.key];
   const spotQuoteOnly = spotLive?.quoteOnly ?? spot.fallbackQuoteOnly;
   const spotPrice = spotLive?.flatPrice ?? spot.fallbackPrice;
@@ -315,7 +320,7 @@ const HomePageV2 = () => {
               </button>
             </div>
             <div className="flex gap-1 mt-2">
-              {SPOTLIGHT_SERVICES.map((s, i) => (
+              {spotlightServices.map((s, i) => (
                 <button
                   key={s.key}
                   type="button"
